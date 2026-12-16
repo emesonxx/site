@@ -1,0 +1,793 @@
+/* ==========================================================================
+   Bem Disfarçado — Magic Cuts
+   Direção artística: Minimalismo editorial, vintage contemporâneo e masculino
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial da marca */
+  --color-green-deep: #0B1F14;
+  --color-gold: #D4AF37;
+  --color-ivory: #F8EED6;
+  --color-black: #111111;
+
+  /* Superfícies foscas e planas (sem glassmorphism ou efeitos luminosos) */
+  --color-btn-bg: rgba(11, 31, 20, 0.82);
+  --color-btn-hover: rgba(15, 39, 26, 0.90);
+  --color-btn-pressed: rgba(7, 20, 13, 0.94);
+  --color-surface-panel: rgba(8, 24, 15, 0.94);
+
+  --color-gold-hover: #C6A02D;
+  --color-gold-active: #B89324;
+  --color-gold-border: rgba(212, 175, 55, 0.42);
+  --color-gold-border-hover: rgba(212, 175, 55, 0.65);
+
+  --color-border-button: rgba(248, 238, 214, 0.24);
+  --color-divider: rgba(248, 238, 214, 0.16);
+  --color-pipe: rgba(248, 238, 214, 0.34);
+
+  --color-ivory-body: rgba(248, 238, 214, 0.88);
+  --color-ivory-muted: rgba(248, 238, 214, 0.76);
+  --color-ivory-soft: rgba(248, 238, 214, 0.60);
+
+  /* Tipografia — Libre Baskerville (títulos) + DM Sans (demais textos) */
+  --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Escala consistente de espaçamento (8 / 16 / 24 / 32) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Geometria e proporções */
+  --container-max: 440px;
+  --radius-control: 6px;
+  --icon-size: 18px;
+  --icon-btn-size: 20px;
+  --control-min-height: 52px;
+  --cta-min-height: 54px;
+
+  /* Microinterações discretas */
+  --transition-fast: 170ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-expand: 190ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Reset enxuto */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-green-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-green-deep);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p,
+h1,
+h2,
+figure,
+address {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Acessibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Padronização de ícones: 18px base, 20px nos botões, traço 1.5px */
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+  stroke-width: 1.5;
+}
+
+.btn-primary .icon,
+.btn-secondary .icon {
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
+}
+
+/* ==========================================================================
+   Estrutura mobile-first e fundo fotográfico responsivo
+   ========================================================================== */
+
+.page-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-green-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-2) var(--space-4);
+  isolation: isolate;
+}
+
+/* Camada fotográfica independente — preserva cadeira à esquerda e barber pole à direita */
+.page-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100%, 178vw);
+  background-color: var(--color-green-deep);
+  background-image: url("../assets/barbershop-bg-mobile.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sobreposição verde-escura de legibilidade e transição suave para #0B1F14 na base */
+.page-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 68% 60% at 50% 34%,
+      rgba(11, 31, 20, 0.34) 0%,
+      rgba(11, 31, 20, 0.14) 70%,
+      rgba(11, 31, 20, 0.04) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(11, 31, 20, 0.24) 0%,
+      rgba(11, 31, 20, 0.44) 38%,
+      rgba(11, 31, 20, 0.78) 70%,
+      rgba(11, 31, 20, 0.96) 88%,
+      #0B1F14 100%
+    );
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 360px) {
+  .page-shell {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding: var(--space-4) var(--space-3);
+  }
+}
+
+/* Versão desktop/paisagem: fotografia em tela cheia mantendo coluna central de 440px */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 960px) {
+  .page-bg {
+    height: min(100%, 72vw);
+    min-height: 760px;
+    background-image: url("../assets/barbershop-bg.webp");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+
+  .page-bg::after {
+    background:
+      radial-gradient(
+        ellipse 42% 68% at 50% 38%,
+        rgba(11, 31, 20, 0.46) 0%,
+        rgba(11, 31, 20, 0.22) 62%,
+        rgba(11, 31, 20, 0.06) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(11, 31, 20, 0.22) 0%,
+        rgba(11, 31, 20, 0.42) 42%,
+        rgba(11, 31, 20, 0.80) 74%,
+        rgba(11, 31, 20, 0.97) 90%,
+        #0B1F14 100%
+      );
+  }
+}
+
+/* ==========================================================================
+   Seção 01 — Apresentação da marca
+   ========================================================================== */
+
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.brand-identity {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+/* Logo original preservada (WebP transparente sem o fundo retangular) */
+.brand-logo {
+  width: clamp(210px, 58vw, 240px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 680 / 630;
+}
+
+/* Espaço reservado discreto apenas caso o arquivo da logo seja removido */
+.brand-logo-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 224px;
+  height: 148px;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-gold-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-panel);
+  color: var(--color-ivory-muted);
+}
+
+.brand-logo-slot .icon {
+  color: var(--color-gold);
+}
+
+.slot-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--color-ivory);
+}
+
+.slot-hint {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--color-ivory-soft);
+}
+
+.brand-tagline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4375rem, 6.8vw, 1.8125rem);
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  color: var(--color-ivory);
+  margin-bottom: var(--space-1);
+}
+
+.brand-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ivory-body);
+}
+
+/* ==========================================================================
+   Seção 02 — Agendamento (CTA principal em dourado sólido)
+   ========================================================================== */
+
+.cta-section {
+  margin-bottom: var(--space-2);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: var(--cta-min-height);
+  padding: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background-color: var(--color-gold);
+  color: var(--color-green-deep);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--color-gold-active);
+  border-color: var(--color-gold-active);
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Seção 03 — Links principais (fundo verde-escuro semitransparente + borda fina)
+   ========================================================================== */
+
+.links-section {
+  margin-bottom: var(--space-4);
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.link-item {
+  width: 100%;
+}
+
+.btn-secondary {
+  width: 100%;
+  min-height: var(--control-min-height);
+  padding: 0 var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background-color: var(--color-btn-bg);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-border-button);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-secondary-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.btn-secondary-content .icon {
+  color: var(--color-gold);
+}
+
+.icon-trailing,
+.icon-chevron {
+  color: var(--color-ivory-soft);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-expand);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-btn-hover);
+  border-color: var(--color-gold-border-hover);
+}
+
+.btn-secondary:hover .icon-trailing,
+.btn-secondary:hover .icon-chevron {
+  color: var(--color-gold);
+}
+
+.btn-secondary:active {
+  background-color: var(--color-btn-pressed);
+  transform: translateY(1px);
+}
+
+/* Acordeões expansíveis (Serviços / Horários) */
+.btn-accordion[aria-expanded="true"] {
+  background-color: var(--color-surface-panel);
+  border-color: var(--color-gold-border);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-accordion[aria-expanded="true"] .icon-chevron {
+  color: var(--color-gold);
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--transition-expand);
+  border: 1px solid var(--color-gold-border);
+  border-top: 0;
+  border-bottom-left-radius: var(--radius-control);
+  border-bottom-right-radius: var(--radius-control);
+  background-color: var(--color-surface-panel);
+}
+
+.accordion-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.info-list {
+  padding: 0 var(--space-2);
+}
+
+.info-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.info-row-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.90625rem;
+  line-height: 1.35;
+  color: var(--color-ivory);
+}
+
+.info-row-detail {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-ivory-soft);
+}
+
+.info-row-value {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.90625rem;
+  line-height: 1.35;
+  color: var(--color-gold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-row-value.is-muted {
+  font-weight: 400;
+  color: var(--color-ivory-soft);
+}
+
+.info-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+}
+
+.info-empty-text {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ivory-muted);
+}
+
+.info-empty-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast);
+}
+
+.info-empty-link:hover {
+  color: var(--color-ivory);
+}
+
+@media (max-width: 359px) {
+  .info-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+}
+
+/* ==========================================================================
+   Galeria opcional — Nossos cortes (3 fotos 3:4 lado a lado)
+   ========================================================================== */
+
+.gallery-section {
+  width: 100%;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.gallery-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-ivory);
+  margin-bottom: var(--space-2);
+}
+
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.gallery-item {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border-button);
+  background-color: var(--color-surface-panel);
+}
+
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery-more-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
+}
+
+.gallery-more-link:hover {
+  color: var(--color-ivory);
+  text-decoration-color: var(--color-ivory);
+}
+
+/* ==========================================================================
+   Seção 04 — Localização
+   ========================================================================== */
+
+.location-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.gold-divider {
+  width: 44px;
+  height: 1px;
+  background-color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.location-row {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.location-icon {
+  color: var(--color-gold);
+  margin-top: 3px;
+}
+
+.location-address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ivory-body);
+}
+
+/* ==========================================================================
+   Seção 05 — Rodapé
+   ========================================================================== */
+
+.site-footer {
+  width: 100%;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--color-ivory);
+  transition: color var(--transition-fast);
+}
+
+.footer-icon-only {
+  padding: 0;
+}
+
+.footer-link:hover {
+  color: var(--color-gold);
+}
+
+.footer-pipe {
+  width: 1px;
+  height: 16px;
+  background-color: var(--color-pipe);
+  flex-shrink: 0;
+}
+
+.footer-signature {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-ivory-muted);
+}
+
+/* ==========================================================================
+   Preferência de movimento reduzido
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
+  }
+}

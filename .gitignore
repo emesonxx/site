@@ -1,0 +1,22 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Hospedagem / builds locais
+.vercel/
+.netlify/
+dist/
+node_modules/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+.env
+.env.*

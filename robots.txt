@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Quando o domínio definitivo de produção estiver ativo, descomente a linha abaixo
+# substituindo pela URL real do sitemap:
+# Sitemap: https://SEU_DOMINIO_DEFINITIVO/sitemap.xml
